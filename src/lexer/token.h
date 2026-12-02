@@ -1,0 +1,104 @@
+#pragma once
+
+#include "alias.h"
+
+enum token_type {
+  TT_EOF,
+
+  // type type
+  TT_Type,
+
+  // string? types
+  TT_Symbol,
+  TT_String,
+
+  // number types
+  TT_Char,
+  TT_Integer,
+  TT_Float,
+  TT_Double,
+
+  // value keywords
+  TT_True,
+  TT_False,
+  TT_Null,
+
+  // arithmetic
+  TT_Plus,
+  TT_Dash,
+  TT_Star,
+  TT_Slash,
+
+  // grouping
+  TT_LParen,
+  TT_RParen,
+  TT_LBracket,
+  TT_RBracket,
+  TT_LBrace,
+  TT_RBrace,
+
+  // the rest
+  TT_Semicolon,
+  TT_Equals,
+  TT_Ampersand,
+
+  TT_Greater,
+  TT_Lesser,
+
+  TT_Comma,
+};
+
+struct token_type_data {
+  enum token_type token_type;
+  char* id;
+  char* name;
+};
+
+static struct token_type_data TOKEN_TYPE_TO_NAME[] = {
+  { TT_EOF,    "TT_EOF",    "End of file marker" },
+
+  { TT_Type,   "TT_Type",   "Type identifier"    },
+  { TT_Symbol, "TT_Symbol", "Identifier"         },
+  { TT_String, "TT_String", "String literal"     },
+
+  { TT_Char,    "TT_Char",    "Character literal"                       },
+  { TT_Integer, "TT_Integer", "Integer literal"                         },
+  { TT_Float,   "TT_Float",   "Floating point literal"                  },
+  { TT_Double,  "TT_Double",  "Double precision floating point literal" },
+
+  { TT_True,  "TT_True",  "True literal" },
+  { TT_False, "TT_False", "False literal" },
+  { TT_Null,  "TT_Null",  "Null literal"},
+
+  { TT_Plus,  "TT_Plus",  "+" },
+  { TT_Dash,  "TT_Dash",  "-" },
+  { TT_Star,  "TT_Star",  "*" },
+  { TT_Slash, "TT_Slash", "/" },
+
+  { TT_LParen,   "TT_Lparen",   "(" },
+  { TT_RParen,   "TT_Rparen",   ")" },
+  { TT_LBracket, "TT_LBracket", "[" },
+  { TT_RBracket, "TT_RBracket", "]" },
+  { TT_LBrace,   "TT_LBrace",   "{" },
+  { TT_RBrace,   "TT_RBrace",   "}" },
+
+  { TT_Semicolon, "TT_Semicolon", ";" },
+  { TT_Equals,    "TT_Equals",    "=" },
+  { TT_Ampersand, "TT_Ampersand", "&" },
+
+  { TT_Greater, "TT_Greater", ">" },
+  { TT_Lesser,  "TT_Lesser",  "<" },
+
+  { TT_Comma, "TT_Comma", "," },
+};
+
+struct token_type_data* get_token_type_data (enum token_type token_type);
+
+struct token {
+  enum token_type token_type;
+  string span;
+  u32 ln;
+  u32 ch;
+};
+
+struct token new_token (enum token_type token_type, string span, u32 ln, u32 ch);
