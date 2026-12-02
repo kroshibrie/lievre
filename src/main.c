@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdbool.h>
+#include <time.h>
 
 #include "alias.h"
 #include "argparse.h"
@@ -15,6 +16,15 @@ i32 main (i32 argc, const char** argv) {
 
   argc = argparse_parse(&argparse, argc, argv);
 
+  if (CLI_VERSION) {
+    printf(version_desc);
+    srand(time(NULL));
+    if (rand() % 10 == 0) {
+      printf("thank you for using evre" MAGENTA " <3\n\n" RESET);
+    }
+    return 0;
+  }
+
   if (CLI_CREDITS) {
     printf(credits_desc);
     return 0;
@@ -22,5 +32,11 @@ i32 main (i32 argc, const char** argv) {
 
   if (CLI_TEST_LEXER) {
     test_lexer_all();
+    return 0;
+  }
+
+  if (argc == 0) {
+    argparse_usage(&argparse);
+    return 1;
   }
 }

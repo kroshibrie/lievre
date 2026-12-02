@@ -351,7 +351,12 @@ argparse_usage(struct argparse *self)
             fputc('\n', stdout);
             continue;
         }
-        pos = fprintf(stdout, WHITE " |   " RESET);
+        if (options->is_breaking) {
+
+          pos = fprintf(stdout, WHITE " | " RED "*" RESET " ");
+        } else {
+          pos = fprintf(stdout, WHITE " |   " RESET);
+        }
         if (options->short_name) {
             pos += fprintf(stdout, "-%c", options->short_name);
         }

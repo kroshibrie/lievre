@@ -2,6 +2,7 @@
 
 #include "argparse.h"
 #include "alias.h"
+#include "info.h"
 
 #define CR_HEADER(text, subtext, link) "" \
 WHITE "\n\n #" BLUE " " text RESET " (" subtext ")" \
@@ -26,7 +27,13 @@ static const char* const usages[] = {
   NULL,
 };
 
-static char* short_desc = GREEN "\n\nliev" RESET "'s companion compiler.";
+static char* short_desc = ""
+
+GREEN "\n\nliev" RESET "'s companion compiler."
+
+WHITE "\n\n\n ! " RESET "options marked with " RED "* " RESET "can output errors for valid inputs as they change core system functionality for potentially less capable alternatives."
+
+"";
 
 static char* long_desc = "";
 
@@ -72,6 +79,13 @@ CR_HEADER_TXT("its b")
 
 RESET NEWLINE NEWLINE;
 
+static char* version_desc = ""
+
+BLUE "evre" RESET " " EVRE_VERSION WHITE " " EVRE_TITLE " (" EVRE_SUBTITLE ")"
+WHITE "\n\n $ created by " BLUE AUTHOR_NAME WHITE " (" RESET AUTHOR_UNAME WHITE ")"
+
+RESET NEWLINE NEWLINE;
+
 // positional
 char* CLI_PATH = NULL;
 
@@ -81,6 +95,7 @@ bool CLI_VERSION = false;
 bool CLI_CREDITS = false;
 
 // parsing
+char* CLI_PARSER = "lalr";
 bool CLI_PRINT_AST = false;
 
 // compilation
@@ -99,25 +114,26 @@ bool CLI_TEST_PARSER = false;
 struct argparse_option options[] = {
   OPT_GROUP("general"),
   OPT_HELP(),
-  OPT_BOOLEAN('v', "verbose", &CLI_VERBOSE, "Show verbose output", NULL, 0, 0),
-  OPT_BOOLEAN('V', "version", &CLI_VERSION, "show evre version", NULL, 0, 0),
-  OPT_BOOLEAN(0,   "credits", &CLI_CREDITS, "show resources/libraries used", NULL, 0, 0),
+  OPT_BOOLEAN('v', "verbose", &CLI_VERBOSE, "Show verbose output", NULL, 0, 0, false),
+  OPT_BOOLEAN('V', "version", &CLI_VERSION, "show evre version", NULL, 0, 0, false),
+  OPT_BOOLEAN(0,   "credits", &CLI_CREDITS, "show resources/libraries used", NULL, 0, 0, false),
 
   OPT_GROUP("parsing"),
-  OPT_BOOLEAN(0, "print-ast", &CLI_PRINT_AST, "print abstract syntax tree and quit", NULL, 0, 0),
+  OPT_STRING(0,  "parser",    &CLI_PARSER,    "*which parser to use [rd | sr]", NULL, 0, 0, true),
+  OPT_BOOLEAN(0, "print-ast", &CLI_PRINT_AST, "print abstract syntax tree and quit", NULL, 0, 0, false),
 
   OPT_GROUP("compilation"),
-  OPT_BOOLEAN('P', "preprocess", &CLI_PREPROCESS, "preprocess only; do not compile", NULL, 0, 0),
-  OPT_BOOLEAN('C', "compile",    &CLI_COMPILE, "compile only; do not assemble or link", NULL, 0, 0),
-  OPT_BOOLEAN('A', "assemble",   &CLI_ASSEMBLE, "compile and assemble, but do not link", NULL, 0, 0),
-  OPT_FILE(   'o', "output",      &CLI_OUTPUT, "output to file", NULL, 0, 0),
+  OPT_BOOLEAN('P', "preprocess", &CLI_PREPROCESS, "preprocess only; do not compile", NULL, 0, 0, false),
+  OPT_BOOLEAN('C', "compile",    &CLI_COMPILE, "compile only; do not assemble or link", NULL, 0, 0, false),
+  OPT_BOOLEAN('A', "assemble",   &CLI_ASSEMBLE, "compile and assemble, but do not link", NULL, 0, 0, false),
+  OPT_FILE(   'o', "output",      &CLI_OUTPUT, "output to file", NULL, 0, 0, false),
 
   OPT_GROUP("intermediate"),
-  OPT_BOOLEAN(0, "save-intermediate", &CLI_SAVE_INTERMEDIATE, "save intermediate files", NULL, 0, 0),
+  OPT_BOOLEAN(0, "save-intermediate", &CLI_SAVE_INTERMEDIATE, "save intermediate files", NULL, 0, 0, false),
 
   OPT_GROUP("tests"),
-  OPT_BOOLEAN(0, "test-lexer", &CLI_TEST_LEXER, "test lexer on built-in cases", NULL, 0, 0),
-  OPT_BOOLEAN(0, "test-parser", &CLI_TEST_PARSER, "test parser on built-in cases", NULL, 0, 0),
+  OPT_BOOLEAN(0, "test-lexer", &CLI_TEST_LEXER, "test lexer on built-in cases", NULL, 0, 0, false),
+  OPT_BOOLEAN(0, "test-parser", &CLI_TEST_PARSER, "test parser on built-in cases", NULL, 0, 0, false),
 
   OPT_END(),
 };
