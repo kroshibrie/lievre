@@ -1,5 +1,10 @@
 #pragma once
 
+// alias.h :
+//
+// type aliases, macros for text formatting, general
+// QOL stuff
+
 #include <stdint.h>
 
 #include <string.h>

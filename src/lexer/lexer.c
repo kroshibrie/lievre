@@ -117,7 +117,15 @@ struct token lexer_emit (struct lexer* lexer, enum token_type token_type) {
 
 struct token lexer_next (struct lexer* lexer) {
   lexer_skip_whitespace(lexer);
-  if (lexer_is_at_end(lexer)) return lexer_emit(lexer, TT_EOF);
+  if (lexer_is_at_end(lexer)) {
+    if (lexer->src) {
+      sdsfree(lexer->src); // automatically free source upon last token parsed
+      lexer->src = NULL;
+    }
+    return lexer_emit(lexer, TT_EOF);
+  };
+
+  lexer->start = lexer->current;
 
   char c = lexer_advance(lexer);
 

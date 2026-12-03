@@ -8,6 +8,8 @@
 #include "argparse.h"
 #include "cli.h"
 
+#include "parser/ast.h"
+
 #include "tests/lexer-tests.h"
 
 i32 main (i32 argc, const char** argv) {
@@ -32,6 +34,13 @@ i32 main (i32 argc, const char** argv) {
 
   if (CLI_TEST_LEXER) {
     test_lexer_all();
+    return 0;
+  }
+
+  if (CLI_TEST_AST) {
+    struct ast* tung = AST_NEW(AST_LHS, new_token(TT_EOF, "", 0, 0));
+    ast_print(tung);
+    printf("\n");
     return 0;
   }
 

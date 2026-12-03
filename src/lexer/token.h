@@ -1,5 +1,9 @@
 #pragma once
 
+// token.h :
+//
+// lexical token type, info & spec definition
+
 #include "alias.h"
 
 enum token_type {
@@ -92,7 +96,9 @@ static struct token_type_data TOKEN_TYPE_TO_NAME[] = {
   { TT_Comma, "TT_Comma", "," },
 };
 
-struct token_type_data* get_token_type_data (enum token_type token_type);
+static inline struct token_type_data* get_token_type_data (enum token_type token_type) {
+  return &(TOKEN_TYPE_TO_NAME[token_type]);
+}
 
 struct token {
   enum token_type token_type;

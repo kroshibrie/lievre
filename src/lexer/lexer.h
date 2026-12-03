@@ -1,5 +1,9 @@
 #pragma once
 
+// lexer.h :
+//
+// tokenizer (lexer) implementation
+
 #include <stdbool.h>
 
 #include "alias.h"

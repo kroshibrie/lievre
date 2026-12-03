@@ -1,5 +1,17 @@
 #pragma once
 
+// cli.h :
+//
+// a bunch of definitions regarding the command line
+// interface (cli), like the options, credits menu,
+// etc.
+//
+// did you know despite GUI meaning Graphical User
+// Interface and TUI meaning Terminal User Interface,
+// CLI tecnically means Command Line *Interpreter*?
+//
+// :shooting_star: the more you know
+
 #include "argparse.h"
 #include "alias.h"
 #include "info.h"
@@ -64,6 +76,9 @@ CR_HEADER("bison", "the gnu project", "https://www.gnu.org/software/bison/")
 
 CR_HEADER("the llvm compiler infrastructure project", "a lot of people", "https://llvm.org/")
 
+CR_HEADER_SUB("keleshev dot com", "Vladimir Keleshev", "https://keleshev.com/")
+CR_HEADER_TXT("really cool blog posts about several stages of compilation")
+
 NEWLINE NEWLINE
 WHITE "\n--==" RESET "==+====================+==" WHITE "==--"
 BLUE           "\n  cool language implementations:"
@@ -109,6 +124,7 @@ bool CLI_SAVE_INTERMEDIATE = false;
 
 // tests
 bool CLI_TEST_LEXER = false;
+bool CLI_TEST_AST = false;
 bool CLI_TEST_PARSER = false;
 
 struct argparse_option options[] = {
@@ -133,6 +149,7 @@ struct argparse_option options[] = {
 
   OPT_GROUP("tests"),
   OPT_BOOLEAN(0, "test-lexer", &CLI_TEST_LEXER, "test lexer on built-in cases", NULL, 0, 0, false),
+  OPT_BOOLEAN(0, "test-ast", &CLI_TEST_AST, "test the ast on built-in cases", NULL, 0, 0, false),
   OPT_BOOLEAN(0, "test-parser", &CLI_TEST_PARSER, "test parser on built-in cases", NULL, 0, 0, false),
 
   OPT_END(),

@@ -1,6 +1,13 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -std=c11 -I./lib/argparse -I./lib/sds -I./lib/stb-ds -I./src
+CFLAGS = -Wall -Wextra -Wpedantic -Wswitch-enum -Wcast-align -Wnull-dereference -std=c11 -MMD -MP -I./lib/argparse -I./lib/sds -I./lib/stb-ds -I./src
 LDFLAGS =
+
+ifdef RELEASE
+	CFLAGS += -O2 -DNDEBUG -flto
+	LDFLAGS += -flto
+else
+	CFLAGS += -g -Og -fno-omit-frame-pointer
+endif
 
 SRC_DIR = src
 LIB_DIR = lib
@@ -10,13 +17,18 @@ TARGET = compiler
 SRCS = src/main.c
 SRCS += src/tests/lexer-tests.c
 SRCS += src/lexer/token.c src/lexer/lexer.c
+SRCS += src/parser/ast.c
 
 LIB_SRCS = $(shell find $(LIB_DIR) -name '*.c')
 
 OBJS = $(patsubst $(SRC_DIR)/%.c, $(BUILD_DIR)/%.o, $(SRCS))
 LIB_OBJS = $(patsubst $(LIB_DIR)/%.c, $(BUILD_DIR)/%-lib.o, $(LIB_SRCS))
+DEPS = $(OBJS:.o=.d) $(LIB_OBJS:.o=.d)
+
+BUILD_DIRS = $(sort $(dir $(OBJS) $(LIB_OBJS)))
 
 .PHONY: all clean run
+.DELETE_ON_ERROR:
 
 all: $(TARGET)
 
@@ -24,18 +36,16 @@ $(TARGET): $(OBJS) $(LIB_OBJS)
 	@# @printf "\n# gen assembling $<\n"
 	$(CC) $^ -o $@ $(LDFLAGS)
 
-$(BUILD_DIR)/%.o: FOLDER = $(dir $(patsubst $(SRC_DIR)/%.c, $(BUILD_DIR)/%.c, $<))
+$(BUILD_DIRS):
+	mkdir -p $@
+
+$(OBJS) $(LIB_OBJS): | $(BUILD_DIRS)
+
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c
-	@# @printf "\n# making $(FOLDER)\n"
-	mkdir -p $(FOLDER)
 	@# @printf "\n# gen compiling $<\n"
-	@mkdir -p $(BUILD_DIR)
 	$(CC) $(CFLAGS) -c $< -o $@
 
-$(BUILD_DIR)/%-lib.o: FOLDER = $(dir $(patsubst $(LIB_DIR)/%.c, $(BUILD_DIR)/%.c, $<))
 $(BUILD_DIR)/%-lib.o: $(LIB_DIR)/%.c
-	@# @printf "\n# making $(FOLDER)\n"
-	mkdir -p $(FOLDER)
 	@# @printf "\n# lib compiling $<\n"
 	$(CC) $(CFLAGS) -c $< -o $@
 
@@ -44,3 +54,5 @@ run: $(TARGET)
 
 clean:
 	rm -rf $(BUILD_DIR) $(TARGET)
+
+-include $(DEPS)

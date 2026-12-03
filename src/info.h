@@ -1,5 +1,9 @@
 #pragma once
 
+// info.h :
+//
+// info about evre to be used by other files
+
 //                 modified semver:
 //                     X.Y.Z:ww
 //
