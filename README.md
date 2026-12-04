@@ -7,7 +7,7 @@ the **liévre project** is a language and compiler set made for teaching and dis
 
 as of right now, the project is still under construction:
 
-- ✅ liev grammar spec *( [grammar](#grammar) [specs/grammar.ebnf](specs/grammar.ebnf) )*
+- ✅ liev grammar spec *( [grammar](#grammar) [specs/new_grammar.ebnf](specs/new_grammar.ebnf) )*
 - ✅ lexical analysis
 - 🚧 syntactical analysis *( recursive descent [multiple parsers?](#multiparsers) )*
 - ❌ syntactical analysis *( shift-reduce [multiple parsers?](#multiparsers) )*

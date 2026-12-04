@@ -15,6 +15,41 @@
 
 #include "tests/lexer-tests.h"
 
+extern struct argparse_option options[];
+extern struct argparse argparse;
+
+extern const char* const usages[];
+extern char* short_desc;
+extern char* long_desc;
+extern char* credits_desc;
+extern char* version_desc;
+
+// positional
+extern char* CLI_PATH;
+
+// general
+extern bool CLI_VERBOSE;
+extern bool CLI_VERSION;
+extern bool CLI_CREDITS;
+
+// parsing
+extern char* CLI_PARSER;
+extern bool CLI_PRINT_AST;
+
+// compilation
+extern bool CLI_PREPROCESS;
+extern bool CLI_COMPILE;
+extern bool CLI_ASSEMBLE;
+extern char* CLI_OUTPUT;
+
+// intermediate
+extern bool CLI_SAVE_INTERMEDIATE;
+
+// tests
+extern bool CLI_TEST_LEXER;
+extern bool CLI_TEST_AST;
+extern bool CLI_TEST_PARSER;
+
 i32 main (i32 argc, const char** argv) {
   argparse_init(&argparse, options, usages, 0);
   argparse_describe(&argparse, short_desc, long_desc);
@@ -41,7 +76,7 @@ i32 main (i32 argc, const char** argv) {
   }
 
   if (CLI_TEST_AST) {
-    struct ast* tung = AST_NEW(AST_LHS, new_token(TT_EOF, NULL, 0, 0, 0));
+    struct ast* tung = AST_NEW(AST_LHS, EOF_TOK);
     ast_print(tung);
     printf("\n");
 
@@ -59,7 +94,10 @@ i32 main (i32 argc, const char** argv) {
       AST_POINTER_TYPE,
       AST_NEW(
         AST_POINTER_TYPE,
-        AST_NEW(AST_TYPE, new_token(TT_Type, "type", 4, 0, 0))
+        AST_NEW(
+          AST_TYPE,
+          EOF_TOK
+        )
       )
     );
 

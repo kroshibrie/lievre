@@ -100,13 +100,19 @@ static inline struct token_type_data* get_token_type_data (enum token_type token
   return &(TOKEN_TYPE_TO_NAME[token_type]);
 }
 
+struct span {
+  char* ptr;
+  usize length;
+};
+
 struct token {
   enum token_type token_type;
-  char* span;
-  usize length;
+  struct span span;
   u32 ln;
   u32 ch;
 };
 
-struct token new_token (enum token_type token_type, char* span, usize length, u32 ln, u32 ch);
+struct token new_token (enum token_type token_type, struct span span, u32 ln, u32 ch);
 void token_print (struct token* token);
+
+#define EOF_TOK ((struct token){TT_EOF, (struct span){NULL, 0}, 0, 0})

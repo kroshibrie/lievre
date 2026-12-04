@@ -31,7 +31,7 @@ WHITE "\n |" RESET "   " text
 
 
 
-static const char* const usages[] = {
+const char* const usages[] = {
   "evre [files] [options] [[--] args]",
   "evre [files] [options]",
   "evre [files]",
@@ -39,7 +39,7 @@ static const char* const usages[] = {
   NULL,
 };
 
-static char* short_desc = ""
+char* short_desc = ""
 
 GREEN "\n\nliev" RESET "'s companion compiler."
 
@@ -47,9 +47,9 @@ WHITE "\n\n\n ! " RESET "options marked with " RED "* " RESET "can output errors
 
 "";
 
-static char* long_desc = "";
+char* long_desc = "";
 
-static char* credits_desc = ""
+char* credits_desc = ""
 WHITE "\n--==" RESET "==+=====+==" WHITE "==--"
 BLUE           "\n  libraries used:"
 WHITE "\n--==" RESET "==+=====+==" WHITE "==--"
@@ -64,6 +64,8 @@ CR_HEADER_SUB("stb data structures", "public domain / unlicense", "https://githu
 CR_HEADER_TXT("you know i always thought stb meant like standard library b")
 CR_HEADER_TXT("like std is standard so standard b is stb like an alternative")
 CR_HEADER_TXT("standard library you can use i dont know im sorry")
+
+CR_HEADER("log.c", "MIT license", "https://github.com/rxi/log.c/blob/master/src/log.h")
 
 NEWLINE NEWLINE
 WHITE "\n--==" RESET "==+==================+==" WHITE "==--"
@@ -94,7 +96,7 @@ CR_HEADER_TXT("its b")
 
 RESET NEWLINE NEWLINE;
 
-static char* version_desc = ""
+char* version_desc = ""
 
 BLUE "evre" RESET " " EVRE_VERSION WHITE " " EVRE_TITLE " (" EVRE_SUBTITLE ")"
 WHITE "\n\n $ created by " BLUE AUTHOR_NAME WHITE " (" RESET AUTHOR_UNAME WHITE ")"

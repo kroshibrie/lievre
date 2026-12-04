@@ -77,57 +77,57 @@ void ast_free (struct ast* ptr) {
     case AST_PROGRAM: {
       _AST_DATA(AST_PROGRAM);
       ast_free_array(data.contents);
-      return;
+      break;
     }
 
     case AST_PARAMETER: {
       _AST_DATA(AST_PARAMETER);
       ast_free(data.type);
-      return;
+      break;
     }
 
     case AST_PARAM_LIST: {
       _AST_DATA(AST_PARAM_LIST);
       ast_free_array(data.params);
-      return;
+      break;
     }
 
     case AST_FUNC_SIGN: {
       _AST_DATA(AST_FUNC_SIGN);
       ast_free(data.type);
       ast_free(data.param_list);
-      return;
+      break;
     }
 
     case AST_FUNC_DECL: {
       _AST_DATA(AST_FUNC_DECL);
       ast_free(data.func_sign);
       ast_free(data.block);
-      return;
+      break;
     }
 
     case AST_STRUCT_FIELD: {
       _AST_DATA(AST_STRUCT_FIELD);
       ast_free(data.type);
-      return;
+      break;
     }
 
     case AST_STRUCT_DECL: {
       _AST_DATA(AST_STRUCT_DECL);
       ast_free_array(data.fields);
-      return;
+      break;
     }
 
     case AST_ENUM_DECL: {
       _AST_DATA(AST_ENUM_DECL);
       arrfree(data.variants);
-      return;
+      break;
     }
 
     case AST_RETURN_STMT: {
       _AST_DATA(AST_RETURN_STMT);
       ast_free(data.expression);
-      return;
+      break;
     }
 
     case AST_IF_STMT: {
@@ -136,7 +136,7 @@ void ast_free (struct ast* ptr) {
       ast_free(data.block);
       ast_free_array(data.elif_clauses);
       ast_free(data.else_clause);
-      return;
+      break;
     }
 
     case AST_UNLESS_STMT: {
@@ -145,108 +145,108 @@ void ast_free (struct ast* ptr) {
       ast_free(data.block);
       ast_free_array(data.elif_clauses);
       ast_free(data.else_clause);
-      return;
+      break;
     }
 
     case AST_ELIF_CLAUSE: {
       _AST_DATA(AST_ELIF_CLAUSE);
       ast_free(data.expression);
       ast_free(data.block);
-      return;
+      break;
     }
 
     case AST_ELSE_CLAUSE: {
       _AST_DATA(AST_ELSE_CLAUSE);
       ast_free(data.block);
-      return;
+      break;
     }
 
     case AST_WHILE_STMT: {
       _AST_DATA(AST_WHILE_STMT);
       ast_free(data.expression);
       ast_free(data.block);
-      return;
+      break;
     }
 
     case AST_UNTIL_STMT: {
       _AST_DATA(AST_UNTIL_STMT);
       ast_free(data.expression);
       ast_free(data.block);
-      return;
+      break;
     }
 
     case AST_DO_WHILE_STMT: {
       _AST_DATA(AST_DO_WHILE_STMT);
       ast_free(data.block);
       ast_free(data.expression);
-      return;
+      break;
     }
 
     case AST_DO_UNTIL_STMT: {
       _AST_DATA(AST_DO_UNTIL_STMT);
       ast_free(data.block);
       ast_free(data.expression);
-      return;
+      break;
     }
 
     case AST_ASSIGN_STMT: {
       _AST_DATA(AST_ASSIGN_STMT);
       ast_free(data.lhs);
       ast_free(data.expression);
-      return;
+      break;
     }
 
     case AST_MOVE_STMT: {
       _AST_DATA(AST_MOVE_STMT);
       ast_free(data.lhs);
       ast_free(data.expression);
-      return;
+      break;
     }
 
     case AST_EXPR_STMT: {
       _AST_DATA(AST_EXPR_STMT);
       ast_free(data.expression);
-      return;
+      break;
     }
 
     case AST_BLOCK: {
       _AST_DATA(AST_BLOCK);
       ast_free_array(data.statements);
-      return;
+      break;
     }
 
     case AST_LHS_INDEX: {
       _AST_DATA(AST_LHS_INDEX);
       ast_free(data.lhs);
       ast_free(data.indexer);
-      return;
+      break;
     }
 
     case AST_LHS_DOT: {
       _AST_DATA(AST_LHS_DOT);
       ast_free(data.lhs);
       ast_free(data.rhs);
-      return;
+      break;
     }
 
     case AST_LHS_ARROW: {
       _AST_DATA(AST_LHS_ARROW);
       ast_free(data.lhs);
       ast_free(data.rhs);
-      return;
+      break;
     }
 
     case AST_EXPR_LIST: {
       _AST_DATA(AST_EXPR_LIST);
       ast_free_array(data.expressions);
-      return;
+      break;
     }
 
     case AST_INPLACE_OP: {
       _AST_DATA(AST_INPLACE_OP);
       ast_free(data.lhs);
       ast_free(data.expression);
-      return;
+      break;
     }
 
     case AST_TERNARY_OP: {
@@ -254,27 +254,27 @@ void ast_free (struct ast* ptr) {
       ast_free(data.expression);
       ast_free(data.if_true);
       ast_free(data.if_false);
-      return;
+      break;
     }
 
     case AST_BINARY_OP: {
       _AST_DATA(AST_BINARY_OP);
       ast_free(data.left);
       ast_free(data.right);
-      return;
+      break;
     }
 
     case AST_UNARY_OP: {
       _AST_DATA(AST_UNARY_OP);
       ast_free(data.expression);
-      return;
+      break;
     }
 
     case AST_FUNC_CALL: {
       _AST_DATA(AST_FUNC_CALL);
       ast_free(data.lhs);
       ast_free(data.expr_list);
-      return;
+      break;
     }
 
     case AST_POINTER_TYPE: {
@@ -286,19 +286,19 @@ void ast_free (struct ast* ptr) {
     case AST_STRUCT_LITERAL: {
       _AST_DATA(AST_STRUCT_LITERAL);
       ast_free_array(data.designated_inits);
-      return;
+      break;
     }
 
     case AST_DESIGNATED_INIT: {
       _AST_DATA(AST_DESIGNATED_INIT);
       ast_free(data.expression);
-      return;
+      break;
     }
 
     case AST_ARRAY_LITERAL: {
       _AST_DATA(AST_ARRAY_LITERAL);
       ast_free(data.expr_list);
-      return;
+      break;
     }
 
     default: {

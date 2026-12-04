@@ -17,7 +17,7 @@ TARGET = compiler
 SRCS = src/main.c
 SRCS += src/tests/lexer-tests.c
 SRCS += src/lexer/token.c src/lexer/lexer.c
-SRCS += src/parser/ast.c
+SRCS += src/parser/ast.c #src/parser/scope.c
 
 LIB_SRCS = $(shell find $(LIB_DIR) -name '*.c')
 
