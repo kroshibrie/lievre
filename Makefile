@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -Wpedantic -Wswitch-enum -Wcast-align -Wnull-dereference -std=c11 -MMD -MP -I./lib/argparse -I./lib/sds -I./lib/stb-ds -I./src
+CFLAGS = -Wall -Wextra -Wpedantic -Wswitch-enum -Wcast-align -Wnull-dereference -std=c11 -MMD -MP -I./lib/argparse -I./lib/sds -I./lib/stb_ds -I./src
 LDFLAGS =
 
 ifdef RELEASE

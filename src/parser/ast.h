@@ -5,6 +5,7 @@
 // abstract syntax tree (ast) type & spec definitions
 
 #include "lexer/token.h"
+#include <stdbool.h>
 
 struct ast;
 
@@ -14,7 +15,7 @@ struct ast;
                                                        // doesn't natively support
                                                        // empty structs (bummer)
 
-// defined in the order they're defined in spec/grammar.ebnf,
+// defined in the order they're defined in spec/new_grammar.ebnf,
 // "alias symbols" marked by starting (group) and ending (-group)
 // comments.
 //
@@ -31,7 +32,9 @@ struct ast;
 // (more on that blog in the --credits flag) (or cli.h)
 
 struct ast {
-  enum {
+  enum ast_tag {
+    AST_NULL, // <-- used by ast_is_one_of, unused elsewhere
+
     AST_PROGRAM,
 
     AST_PARAMETER,
@@ -39,6 +42,10 @@ struct ast {
 
     AST_FUNC_SIGN,
     AST_FUNC_DECL,
+
+    AST_STRUCT_FIELD,
+    AST_STRUCT_DECL,
+    AST_ENUM_DECL,
 
     // statement
     AST_NULL_STMT,
@@ -58,6 +65,10 @@ struct ast {
 
     AST_ASSIGN_STMT,
     AST_MOVE_STMT,
+
+    AST_EXPR_STMT,
+
+    AST_BLOCK,
     // -statement
 
     // lhs
@@ -99,6 +110,10 @@ struct ast {
     _AST_DEF(AST_FUNC_SIGN, struct ast* type; struct token symbol; struct ast* param_list;);
     _AST_DEF(AST_FUNC_DECL, struct ast* func_sign; struct ast* block;);
 
+    _AST_DEF(AST_STRUCT_FIELD, struct ast* type; struct token symbol;);
+    _AST_DEF(AST_STRUCT_DECL, struct token symbol; struct ast** fields;);
+    _AST_DEF(AST_ENUM_DECL, struct token symbol; struct token* variants;);
+
     // statement
     _AST_DEF_EMPTY(AST_NULL_STMT);
     _AST_DEF(AST_RETURN_STMT, struct ast* expression;);
@@ -117,6 +132,10 @@ struct ast {
 
     _AST_DEF(AST_ASSIGN_STMT, struct ast* lhs; struct ast* expression;);
     _AST_DEF(AST_MOVE_STMT,   struct ast* lhs; struct ast* expression;);
+
+    _AST_DEF(AST_EXPR_STMT, struct ast* expression;);
+
+    _AST_DEF(AST_BLOCK, struct ast** statements;);
     // -statement
 
     // lhs
@@ -146,7 +165,7 @@ struct ast {
     // compound literals
     _AST_DEF(AST_STRUCT_LITERAL, struct ast** designated_inits;);
     _AST_DEF(AST_DESIGNATED_INIT, struct token symbol; struct ast* expression;);
-    _AST_DEF(AST_ARRAY_LITERAL, struct ast** expression;);
+    _AST_DEF(AST_ARRAY_LITERAL, struct ast* expr_list;);
     // -compound literals
   } data;
 };
@@ -170,9 +189,77 @@ struct ast {
 //
 // also, for vector (dynamic array) types, a double ast
 // pointer is used (struct ast**) to refer to a stb_ds array
+// (or, for token arrays, just a token*)
 
 #define AST_NEW(tag, ...) \
   ast_new((struct ast){tag,{.tag=(struct tag){__VA_ARGS__}}})
 struct ast* ast_new (struct ast ast);
 void ast_print (struct ast* ptr);
 void ast_free (struct ast* ptr);
+bool ast_is (struct ast* ptr, enum ast_tag tag);
+bool ast_is_one_of (struct ast* ptr, enum ast_tag* tag);
+
+// pre-made general use subgroups to use with
+// ast_is_one_of to check for alias symbols
+
+static enum ast_tag AST_SG_STATEMENT[] = {
+  AST_NULL_STMT,
+  AST_RETURN_STMT,
+  AST_CONTINUE_STMT,
+  AST_BREAK_STMT,
+
+  AST_IF_STMT,
+  AST_UNLESS_STMT,
+
+  AST_WHILE_STMT,
+  AST_UNTIL_STMT,
+  AST_DO_WHILE_STMT,
+  AST_DO_UNTIL_STMT,
+
+  AST_ASSIGN_STMT,
+  AST_MOVE_STMT,
+
+  AST_NULL
+};
+
+static enum ast_tag AST_SG_LHS[] = {
+  AST_LHS,
+  AST_LHS_INDEX,
+  AST_LHS_DOT,
+  AST_LHS_ARROW,
+
+  AST_NULL
+};
+
+static enum ast_tag AST_SG_EXPRESSION[] = {
+  AST_INPLACE_OP,
+  AST_TERNARY_OP,
+  AST_BINARY_OP,
+  AST_UNARY_OP,
+
+  AST_FUNC_CALL,
+  AST_LITERAL,
+
+  AST_LHS,
+  AST_LHS_INDEX,
+  AST_LHS_DOT,
+  AST_LHS_ARROW,
+
+  AST_NULL
+};
+
+static enum ast_tag AST_SG_TYPES[] = {
+  AST_TYPE,
+  AST_POINTER_TYPE,
+
+  AST_NULL
+};
+
+static enum ast_tag AST_SG_COMP_LITERAL[] = {
+  AST_STRUCT_LITERAL,
+  AST_ARRAY_LITERAL,
+
+  AST_NULL
+};
+
+// will add more as needed

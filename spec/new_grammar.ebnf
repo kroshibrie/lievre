@@ -1,0 +1,188 @@
+// (liter) -> literal type (can appear in AST)
+//
+// (alias) -> combination of types under one
+//            name (for convenience, think
+//            like a superclass in oop)
+//
+// (no~op) -> translates into the single inner
+//            contained type (syntactic sugar)
+//
+// lowercase -> type name
+// uppercase -> token type
+// 'x'       -> token of non-ambiguous content
+// "xyz"     -> keyword
+//
+//   [ x ]   -> zero or one x
+//   { x }   -> zero or more x
+// ( x | y ) -> either x or y
+// that looks like a penis
+
+(liter) program = { toplevel }
+
+
+(alias) toplevel = decl_stmt
+                 | func_sign ';'
+                 | func_decl
+                 | struct_decl
+                 | enum_decl
+
+(liter) parameter = type SYMBOL
+
+(liter) param_list = [ parameter { ',' parameter } ]
+
+(liter) func_sign = type SYMBOL '(' param_list ')'
+
+(liter) func_decl = func_sign block
+
+(liter) struct_field = type SYMBOL ';'
+
+(liter) struct_decl = "struct" SYMBOL '{' struct_field { struct_field } '}' ';'
+
+(liter) enum_decl = "enum" SYMBOL '{' SYMBOL { SYMBOL} '}' ';'
+
+
+(alias) statement = decl_stmt
+| for_stmt
+                  | break_stmt
+                  | null_stmt
+                  | return_stmt
+                  | compound_stmt
+                  | continue_stmt
+                  | if_stmt
+                  | unless_stmt
+                  |while_stmt
+                  | until_stmt
+                  | do_while_stmt
+                  | do_until_stmt
+                  | assign_stmt
+                  | move_stmt
+                  | expr_stmt
+
+(liter) null_stmt     = ';'
+(liter) return-stmt   = "return" [ expression ] ';'
+(liter) continue_stmt = "continue" ';'
+(liter) break_stmt    = "break" ';'
+
+(liter) if_stmt       = "if" '(' expression ')' block { elif_clause } [ else_clause ]
+(liter) unless_stmt   = "unless" '(' expression ')' block { elif_clause } [ else_clause ]
+(liter) elif_clause   = "elif" '(' expression ')' block
+(liter) else_clause   = "else" block
+
+(liter) while_stmt    = "while" '(' expression ')' block
+(liter) until_stmt    = "until" '(' expression ')' block
+(liter) do_while_stmt = "do" block "while" '(' expression ')'
+(liter) do_until_stmt = "do" block "until" '(' expression ')'
+
+(liter) assign_stmt   = lhs '=' expression ';'
+(liter) move_stmt     = lhs '<-' expression ';'
+
+(liter) expr_stmt     = expression ';'
+
+(liter) block         = '{' { statement } '}'
+
+
+(alias) decl_stmt = type SYMBOL ';'      // int x;
+                  | type assign_stmt     // int <x = 10>;
+
+// "li&al" lhs can serve both as just a symbol (literal)
+// or as an alias type for the various lhs types
+// regardless, for an lhs, always check agaisnt AST_SG_LHS
+
+(li&al) lhs = SYMBOL
+            | lhs '[' [ expression ] ']'
+            | lhs '.' lhs
+            | lhs '->' lhs
+
+
+(liter) expr_list = expression { ',' expression }
+
+(alias) expression = primary
+                   | unary
+                   | binary
+                   | ternary
+                   | inplace
+
+(liter) inplace = lhs ( '+='  | '-='
+              | '*='  | '/='
+              | '%='  | '<<='
+              | '>>=' | '&='
+              | '|='  | '^='
+              ) expression
+
+(liter) ternary = expression '?' expression ':' expression
+
+(liter) binary = expression ( '||' | '&&'
+                    | '|'  | '^'  | '&'
+                    | '==' | '!='
+                    | '<'  | '>'
+                    | '>=' | '<='
+                    | '>>' | '<<'
+                    | '+'  | '-'
+                    | '*'  | '/'  | '%'
+                    ) expression
+
+(alias) unary = unary_plus
+              | unary_minus
+              | unary_not
+              | unary_twos
+              | unary_ref
+              | unary_deref
+              | unary_pre_inc
+              | unary_post_inc
+              | unary_pre_dec
+              | unary_post_dec
+
+(liter) unary_plus  = '+' expression
+(liter) unary_minus = '-' expression
+(liter) unary_not   = '!' expression
+(liter) unary_twos  = '~' expression
+(liter) unary_ref   = '&' expression
+(liter) unary_deref = '*' expression
+
+(liter) unary_pre_inc  = '++' expression
+(liter) unary_post_inc = expression '++'
+
+(liter) unary_pre_dec  = '--' expression
+(liter) unary_post_dec = expression '--'
+
+(alias) primary = group_expr
+                | func_call
+                | literal
+                | lhs
+
+(no~op) group_expr = '(' expression ')'
+
+(liter) func_call = lhs '(' expr_list ')'
+
+
+// technically could be just TYPE { '*' }
+// but i like the simplicity of this and
+// the amount of asterisks is directly
+// baked into the AST like this
+
+(li&al) type = TYPE
+             | pointer_type
+
+(liter) pointer_type = type '*'
+
+
+(alias) literal = null_literal
+                | string_literal
+                | integer_literal
+                | double_literal
+                | float_literal
+                | char_literal
+                | struct_literal
+                | array_literal
+
+(liter) null_literal    = "null"
+(liter) string_literal  = STRING
+(liter) integer_literal = INTEGER
+(liter) double_literal  = DOUBLE
+(liter) float_literal   = FLOAT
+
+(liter) struct_literal = '(' type ')' '{' [ designated_inits ] '}'
+
+(liter) designated_inits = designated_init { ',' designated_init }
+
+(liter) array_literal = '[' expr_list ']'

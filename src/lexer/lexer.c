@@ -88,9 +88,9 @@ struct token lexer_lex_number (struct lexer* lexer) {
 
 struct token lexer_lex_symbol (struct lexer* lexer) {
   while (!lexer_is_at_end(lexer) && (bool)isalnum((int)lexer_peek(lexer))) lexer_advance(lexer);
-  if (CHS_EQ(lexer_get_substr(lexer), "true")) return lexer_emit(lexer, TT_True);
-  if (CHS_EQ(lexer_get_substr(lexer), "false")) return lexer_emit(lexer, TT_False);
-  if (CHS_EQ(lexer_get_substr(lexer), "NULL")) return lexer_emit(lexer, TT_Null);
+  if (CHS_EQ(lexer_get_span_as_alloc(lexer), "true")) return lexer_emit(lexer, TT_True);
+  if (CHS_EQ(lexer_get_span_as_alloc(lexer), "false")) return lexer_emit(lexer, TT_False);
+  if (CHS_EQ(lexer_get_span_as_alloc(lexer), "NULL")) return lexer_emit(lexer, TT_Null);
   return lexer_emit(lexer, TT_Symbol);
 }
 
@@ -101,29 +101,32 @@ struct token lexer_lex_char (struct lexer* lexer) {
   return lexer_emit(lexer, TT_Char);
 }
 
-string lexer_get_substr (struct lexer* lexer) {
+string lexer_get_span_as_alloc (struct lexer* lexer) {
   string tmp = sdsdup(lexer->src);
   sdsrange(tmp, lexer->start, lexer->current);
   return tmp;
 }
 
+struct lexer_substring lexer_get_substr (struct lexer* lexer) {
+  char* ptr = lexer->src + (usize)lexer->start;
+  return (struct lexer_substring) {
+    ptr,
+    lexer->current - lexer->start
+  };
+}
+
 struct token lexer_emit (struct lexer* lexer, enum token_type token_type) {
   if (token_type == TT_EOF) {
-    return new_token (TT_EOF, sdsnew(""), lexer->ln, lexer->ch);
+    return new_token (TT_EOF, NULL, 0, lexer->ln, lexer->ch);
   }
 
-  return new_token (token_type, lexer_get_substr(lexer), lexer->ln, lexer->ch);
+  struct lexer_substring substr = lexer_get_substr(lexer);
+  return new_token (token_type, substr.span, substr.length, lexer->ln, lexer->ch);
 }
 
 struct token lexer_next (struct lexer* lexer) {
   lexer_skip_whitespace(lexer);
-  if (lexer_is_at_end(lexer)) {
-    if (lexer->src) {
-      sdsfree(lexer->src); // automatically free source upon last token parsed
-      lexer->src = NULL;
-    }
-    return lexer_emit(lexer, TT_EOF);
-  };
+  if (lexer_is_at_end(lexer)) return lexer_emit(lexer, TT_EOF);
 
   lexer->start = lexer->current;
 

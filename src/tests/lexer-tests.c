@@ -48,8 +48,11 @@ bool test_lexer (struct lexer_test* test) {
   bool should_expect = true;
   if (test->expect == NULL) should_expect = false;
 
-  printf(WHITE "\n # " BLUE); printf(test->name);
-  if (!should_expect) printf(WHITE " (time benchmark)");
+  if (should_expect) {
+    printf(WHITE "\n # " BLUE); printf(test->name);
+  } else {
+    printf(WHITE "\n # " MAGENTA); printf(test->name); printf(WHITE " (time benchmark)");
+  }
   printf(WHITE "\n |  in: " RESET); printf(test->src);
   printf(WHITE "\n | ");
   struct timeval start, stop;
@@ -82,15 +85,19 @@ bool test_lexer (struct lexer_test* test) {
   }
   gettimeofday(&stop, NULL);
 
-  if (passes) {
-    printf(WHITE "\n : " GREEN "PASSES!");
-    printf(WHITE "\n |   " RESET "Took " BLUE "%lu " WHITE "us!", (stop.tv_sec - start.tv_sec) * 1000000 + stop.tv_usec - start.tv_usec);
+  if (should_expect) {
+    if (passes) {
+      printf(WHITE "\n : " GREEN "PASSES!");
+      printf(WHITE "\n |   " RESET "Took " BLUE "%lu " WHITE "us!", (stop.tv_sec - start.tv_sec) * 1000000 + stop.tv_usec - start.tv_usec);
+    } else {
+      printf(WHITE "\n : " RED "fails :(");
+      printf(WHITE "\n $   " RESET "%s", failmsg);
+    }
   } else {
-    printf(WHITE "\n : " RED "fails :(");
-    printf(WHITE "\n $   " RESET "%s", failmsg);
+    printf(WHITE "\n |   " RESET "Took " MAGENTA "%lu " WHITE "us!", (stop.tv_sec - start.tv_sec) * 1000000 + stop.tv_usec - start.tv_usec);
   }
 
-  printf(RESET "\n");
+  printf(RESET "\n\n");
   return passes;
 }
 

@@ -4,6 +4,9 @@
 #include <stdbool.h>
 #include <time.h>
 
+#define STB_DS_IMPLEMENTATION
+#include "stb_ds.h"
+
 #include "alias.h"
 #include "argparse.h"
 #include "cli.h"
@@ -38,9 +41,29 @@ i32 main (i32 argc, const char** argv) {
   }
 
   if (CLI_TEST_AST) {
-    struct ast* tung = AST_NEW(AST_LHS, new_token(TT_EOF, "", 0, 0));
+    struct ast* tung = AST_NEW(AST_LHS, new_token(TT_EOF, NULL, 0, 0, 0));
     ast_print(tung);
     printf("\n");
+
+    struct ast* tung2 = AST_NEW(AST_NULL_STMT, '\0');
+    ast_print(tung2);
+    printf("\n");
+
+    printf("%i\n", ast_is_one_of(tung2, AST_SG_EXPRESSION));
+    printf("%i\n", ast_is_one_of(tung, AST_SG_EXPRESSION));
+    ast_free(tung2);
+    ast_free(tung);
+
+    printf("\n\ncreating tung 3:\n");
+    struct ast* tung3 = AST_NEW(
+      AST_POINTER_TYPE,
+      AST_NEW(
+        AST_POINTER_TYPE,
+        AST_NEW(AST_TYPE, new_token(TT_Type, "type", 4, 0, 0))
+      )
+    );
+
+    ast_free(tung3);
     return 0;
   }
 
