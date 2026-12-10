@@ -12,8 +12,13 @@
 #include "cli.h"
 
 #include "parser/ast.h"
+#include "parser/rec_descent/rec_descent.h"
+#include "parser/parser.h"
+#include "parser/scope.h"
 
 #include "tests/lexer-tests.h"
+
+#include "log.h"
 
 extern struct argparse_option options[];
 extern struct argparse argparse;
@@ -89,7 +94,7 @@ i32 main (i32 argc, const char** argv) {
     ast_free(tung2);
     ast_free(tung);
 
-    printf("\n\ncreating tung 3:\n");
+    log_info("creating tung 3:");
     struct ast* tung3 = AST_NEW(
       AST_POINTER_TYPE,
       AST_NEW(
@@ -103,6 +108,15 @@ i32 main (i32 argc, const char** argv) {
 
     ast_free(tung3);
     return 0;
+  }
+
+  if (CLI_TEST_PARSER) {
+    string source = sdsnew("int main ( int argc, int b, int c, int d, int e, int f, int g, int h, int i, int j, int k, int l, int m ) { }");
+    struct parser* rd_parser = (struct parser*)rec_descent_new(source);
+    struct span test_span = (struct span){source, 3};
+    struct symbol test_symbol = symbol_new(&test_span, ST_BUILTIN, SS_GLOBAL, NULL);
+    scope_insert(rd_parser->global_scope, test_symbol);
+    rd_parser->parse(rd_parser);
   }
 
   if (argc == 0) {

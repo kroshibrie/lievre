@@ -1,6 +1,7 @@
 #include "lexer/lexer.h"
 #include "alias.h"
 #include "sds.h"
+#include "log.h"
 #include <stdio.h>
 #include <ctype.h>
 
@@ -25,6 +26,7 @@ bool is_whitespace (char c) {
 }
 
 struct lexer new_lexer (string src) {
+  log_info("created lexer");
   return (struct lexer){
     src,
     0, 0,
@@ -125,7 +127,13 @@ struct token lexer_emit (struct lexer* lexer, enum token_type token_type) {
 
 struct token lexer_next (struct lexer* lexer) {
   lexer_skip_whitespace(lexer);
-  if (lexer_is_at_end(lexer)) return lexer_emit(lexer, TT_EOF);
+  if (lexer_is_at_end(lexer)) {
+    if (lexer->src) {
+      log_info("lexer reached end of file, removing source pointer");
+      lexer->src = NULL;
+    }
+    return lexer_emit(lexer, TT_EOF);
+  };
 
   lexer->start = lexer->current;
 
@@ -163,8 +171,8 @@ struct token lexer_next (struct lexer* lexer) {
   if (is_num(c)) return lexer_lex_number(lexer);
   if ((bool)isalpha((int)c)) return lexer_lex_symbol(lexer);
 
-  printf("%i\n", (bool)isalpha((int)c));
-  printf("reached the end :( \n");
+  log_info("reached lexer end with character '%c'", c);
+  log_todo("turn this into an error (invalid token)");
 
   // placeholder while there's still token types
   // i havent added since i have yet to finalize

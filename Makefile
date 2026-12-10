@@ -1,5 +1,7 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -Wpedantic -Wswitch-enum -Wcast-align -Wnull-dereference -std=c11 -MMD -MP -I./lib/argparse -I./lib/sds -I./lib/stb_ds -I./src
+CFLAGS = -Wall -Wextra -Wpedantic -Wswitch-enum -Wcast-align -Wnull-dereference -std=c11 -MMD -MP
+CFLAGS += -I./src -I./lib/argparse -I./lib/log -I./lib/sds -I./lib/stb_ds
+CFLAGS += -DLOG_USE_COLOR
 LDFLAGS =
 
 ifdef RELEASE
@@ -17,7 +19,8 @@ TARGET = compiler
 SRCS = src/main.c
 SRCS += src/tests/lexer-tests.c
 SRCS += src/lexer/token.c src/lexer/lexer.c
-SRCS += src/parser/ast.c #src/parser/scope.c
+SRCS += src/parser/ast.c src/parser/scope.c src/parser/parser.c
+SRCS += src/parser/rec_descent/rec_descent.c
 
 LIB_SRCS = $(shell find $(LIB_DIR) -name '*.c')
 

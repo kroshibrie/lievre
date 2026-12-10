@@ -33,6 +33,12 @@ static struct lexer_test LEXER_TESTS[] = {
     "Spamming shit",
     "a a a a a a a a a a a   45 543 254 35 215 436 43 61 45 3 15 435 14 354 316 43 164 35 43 15643 6 34 164 6.46 43.4 15 4.16 34.643 1643.64 3 gf gfds g dfsg rdsg rds grd sg rsdg rd sgxr dsg rds gxrds grsd gr dsgx rd sxgr dsg xr dsxg rds grd sgr dxsg rds xgr sdxg rd xgrds gxr dsg rdsg xrds xgr dsgx rdsxg rs gr sxg rdsg rds h dshvf dh fvdh t h sdh d ghsd ",
     NULL
+  },
+
+  {
+    "This should fail",
+    "$",
+    NULL
   }
 };
 
@@ -48,13 +54,6 @@ bool test_lexer (struct lexer_test* test) {
   bool should_expect = true;
   if (test->expect == NULL) should_expect = false;
 
-  if (should_expect) {
-    printf(WHITE "\n # " BLUE); printf(test->name);
-  } else {
-    printf(WHITE "\n # " MAGENTA); printf(test->name); printf(WHITE " (time benchmark)");
-  }
-  printf(WHITE "\n |  in: " RESET); printf(test->src);
-  printf(WHITE "\n | ");
   struct timeval start, stop;
   my_gettimeofday(&start, NULL);
   struct lexer lexer = new_lexer(sdsnew(test->src));
@@ -63,8 +62,8 @@ bool test_lexer (struct lexer_test* test) {
   char failmsg[1024] = "";
   usize idx = 0;
   if (should_expect) {
-    while (test->expect[idx] != TT_EOF) {
-      struct token next_token = lexer_next(&lexer);
+    struct token next_token = lexer_next(&lexer);
+    while (test->expect[idx] != TT_EOF && next_token.token_type != TT_EOF) {
       enum token_type next = next_token.token_type;
       if (test->expect[idx] != next) {
         passes = false;
@@ -74,6 +73,7 @@ bool test_lexer (struct lexer_test* test) {
         break;
       }
       ++idx;
+      next_token = lexer_next(&lexer);
     }
   } else {
     struct token next_token = lexer_next(&lexer);
@@ -84,6 +84,14 @@ bool test_lexer (struct lexer_test* test) {
     }
   }
   gettimeofday(&stop, NULL);
+
+  if (should_expect) {
+    printf(WHITE "\n # " BLUE); printf(test->name);
+  } else {
+    printf(WHITE "\n # " MAGENTA); printf(test->name); printf(WHITE " (time benchmark)");
+  }
+  printf(WHITE "\n |  in: " RESET); printf(test->src);
+  printf(WHITE "\n | ");
 
   if (should_expect) {
     if (passes) {

@@ -40,12 +40,12 @@ static struct {
 
 
 static const char *level_strings[] = {
-  "TRACE", "DEBUG", "INFO", "WARN", "ERROR", "FATAL"
+  "TRACE", "DEBUG", "INFO", "TODO", "WARN", "ERROR", "FATAL"
 };
 
 #ifdef LOG_USE_COLOR
 static const char *level_colors[] = {
-  "\x1b[94m", "\x1b[36m", "\x1b[32m", "\x1b[33m", "\x1b[31m", "\x1b[35m"
+  "\x1b[94m", "\x1b[36m", "\x1b[32m", "\x1b[93m", "\x1b[33m", "\x1b[31m", "\x1b[91m"
 };
 #endif
 

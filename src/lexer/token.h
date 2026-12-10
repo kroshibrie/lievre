@@ -5,6 +5,8 @@
 // lexical token type, info & spec definition
 
 #include "alias.h"
+#include <string.h>
+#include <stdlib.h>
 
 enum token_type {
   TT_EOF,
@@ -61,7 +63,7 @@ struct token_type_data {
 static struct token_type_data TOKEN_TYPE_TO_NAME[] = {
   { TT_EOF,    "TT_EOF",    "End of file marker" },
 
-  { TT_Type,   "TT_Type",   "Type identifier"    },
+  { TT_Type,   "TT_Type",   "Type"    },
   { TT_Symbol, "TT_Symbol", "Identifier"         },
   { TT_String, "TT_String", "String literal"     },
 
@@ -100,10 +102,17 @@ static inline struct token_type_data* get_token_type_data (enum token_type token
   return &(TOKEN_TYPE_TO_NAME[token_type]);
 }
 
+static inline char* get_token_type_name (enum token_type token_type) {
+  return get_token_type_data(token_type)->name;
+}
+
 struct span {
   char* ptr;
   usize length;
 };
+
+char* span_sprint (struct span* span);
+char* span_print (char* before, struct span* span);
 
 struct token {
   enum token_type token_type;

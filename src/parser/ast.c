@@ -4,6 +4,7 @@
 #include "alias.h"
 #include <stdbool.h>
 #include "stb_ds.h"
+#include "log.h"
 
 struct ast* ast_new (struct ast ast) {
   struct ast* ptr = malloc(sizeof(struct ast));
@@ -23,43 +24,43 @@ struct ast* ast_new (struct ast ast) {
     return; \
   }
 
-#define _AST_DATA(tag) struct tag data = ast.data.tag; printf("Getting data for %s\n", #tag);
+#define _AST_DATA(tag) struct tag data = ast.data.tag; log_trace("loading ast data for %s", #tag);
 
 void ast_print (struct ast* ptr) {
   struct ast ast = *ptr;
-  switch (ast.tag) {
-    case AST_PROGRAM: {
-      _AST_DATA(AST_PROGRAM);
-
-      printf("AST_PROGRAM {\n");
-
-      usize len = arrlenu(data.contents);
-      for (usize i = 0; i < len; ++i) {
-        ast_print(data.contents[i]);
-        printf("\n");
-      }
-
-      printf("}\n");
-      return;
-    }
-
-    case AST_PARAMETER: {
-      _AST_DATA(AST_PARAMETER);
-
-      printf("AST_PARAMETER {");
-    }
-
-    case AST_LHS: {
-      _AST_DATA(AST_LHS);
-      printf("LHS {");
-      token_print(&(data.symbol));
-      printf("}");
-      return;
-    }
-
-    _AST_PRINT_DEFAULT(AST_NULL_STMT) {}
-    _AST_DEFAULT_CASE {}
-  }
+  // switch (ast.tag) {
+  //   case AST_PROGRAM: {
+  //     _AST_DATA(AST_PROGRAM);
+  //
+  //     printf("AST_PROGRAM {\n");
+  //
+  //     usize len = arrlenu(data.contents);
+  //     for (usize i = 0; i < len; ++i) {
+  //       ast_print(data.contents[i]);
+  //       printf("\n");
+  //     }
+  //
+  //     printf("}\n");
+  //     return;
+  //   }
+  //
+  //   case AST_PARAMETER: {
+  //     _AST_DATA(AST_PARAMETER);
+  //
+  //     printf("AST_PARAMETER {");
+  //   }
+  //
+  //   case AST_LHS: {
+  //     _AST_DATA(AST_LHS);
+  //     printf("LHS {");
+  //     token_print(&(data.symbol));
+  //     printf("}");
+  //     return;
+  //   }
+  //
+  //   _AST_PRINT_DEFAULT(AST_NULL_STMT) {}
+  //   _AST_DEFAULT_CASE {}
+  // }
 }
 
 void ast_free_array (struct ast** array) {
@@ -302,14 +303,12 @@ void ast_free (struct ast* ptr) {
     }
 
     default: {
-      printf("Free passthrough\n");
+      log_trace("tried to free empty/token-only ast node");
       break;
     }
   }
 
-  printf("Freed node\n");
-  // placeholder for now as i dont really want
-  // to impl every single type of ast for now
+  log_trace("freed ast node");
   free(ptr);
 }
 
