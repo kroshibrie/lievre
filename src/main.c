@@ -56,6 +56,8 @@ extern bool CLI_TEST_AST;
 extern bool CLI_TEST_PARSER;
 
 i32 main (i32 argc, const char** argv) {
+  // log_set_level(4);
+
   argparse_init(&argparse, options, usages, 0);
   argparse_describe(&argparse, short_desc, long_desc);
 
@@ -111,12 +113,23 @@ i32 main (i32 argc, const char** argv) {
   }
 
   if (CLI_TEST_PARSER) {
-    string source = sdsnew("int main ( int argc, int b, int c, int d, int e, int f, int g, int h, int i, int j, int k, int l, int m ) { }");
-    struct parser* rd_parser = (struct parser*)rec_descent_new(source);
-    struct span test_span = (struct span){source, 3};
-    struct symbol test_symbol = symbol_new(&test_span, ST_BUILTIN, SS_GLOBAL, NULL);
-    scope_insert(rd_parser->global_scope, test_symbol);
-    rd_parser->parse(rd_parser);
+    // {
+    //   string source = sdsnew("int main ( int argc, int b, int c, int d, int e, int f, int g, int h, int i, int j, int k, int l, int m ) { }");
+    //   struct parser* rd_parser = (struct parser*)rec_descent_new(source);
+    //   struct span test_span = (struct span){source, 3};
+    //   struct symbol test_symbol = symbol_new(&test_span, ST_BUILTIN, SS_GLOBAL, NULL);
+    //   scope_insert(rd_parser->global_scope, test_symbol);
+    //   rd_parser->parse(rd_parser);
+    // }
+
+    {
+      string source = sdsnew("int main ( int a, int b, int a ) { }");
+      struct parser* rd_parser = (struct parser*)rec_descent_new(source);
+      struct span test_span = (struct span){source, 3};
+      struct symbol test_symbol = symbol_new(test_span, ST_BUILTIN, SS_GLOBAL, NULL);
+      scope_insert(rd_parser->global_scope, test_symbol);
+      rd_parser->parse(rd_parser);
+    }
   }
 
   if (argc == 0) {

@@ -1,3 +1,5 @@
+BEING REWRITTEN IN C!!! DONT BE SURPRISED ITS NOT IN C++ ANYMORE!!!
+
 # the liévre project
 
 the **liévre project** is a language and compiler set made for teaching and dissecting the inner workings of a compiler, consisting of:

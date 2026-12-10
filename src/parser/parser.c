@@ -24,7 +24,6 @@ struct token parser_transform_token (struct parser* parser, struct token token) 
   if (token.token_type != TT_Symbol && token.token_type != TT_Type) return token;
   bool is_type = scope_is_type(parser->global_scope, &token);
   token.token_type = is_type ? TT_Type : TT_Symbol;
-  log_info("token turned into %s", is_type ? "type" : "symbol");
   return token;
 }
 
@@ -39,8 +38,6 @@ struct token parser_next (struct parser* parser) {
   struct token tmp = parser->hold[0];
   arrdel(parser->hold, 0);
   tmp = parser_transform_token(parser, tmp);
-  log_debug("new token ( %s )", get_token_type_name(tmp.token_type));
-  span_print("said token:", &(tmp.span));
   return tmp;
 }
 
@@ -54,16 +51,23 @@ struct token parser_expect (struct parser* parser, enum token_type token_type) {
 }
 
 struct token* parser_peek (struct parser* parser, usize amt) {
-  log_debug("peeking", amt);
   parser_ensure_holding(parser, amt+1);
   parser->hold[amt] = parser_transform_token(parser, parser->hold[amt]);
   return &(parser->hold[amt]);
 }
 
-bool parser_is_next(struct parser* parser, usize amt, enum token_type token_type) {
-  log_debug("checking if next token is %s", get_token_type_name(token_type));;
+bool parser_is_next (struct parser* parser, usize amt, enum token_type token_type) {
   struct token* peek = parser_peek(parser, amt);
   bool was_it = peek->token_type == token_type;
-  log_debug(was_it ? "it was!" : "it wasnt");
   return was_it;
+}
+
+void parser_add_global_symbol (struct parser* parser, struct token* token, enum symbol_type type, enum symbol_scope scope, struct ast* val_type) {
+  struct symbol symbol = symbol_new(token->span, type, scope, val_type);
+  scope_insert(parser->global_scope, symbol);
+}
+
+void parser_add_local_symbol (struct parser* parser, struct token* token, enum symbol_type type, enum symbol_scope scope, struct ast* val_type) {
+  struct symbol symbol = symbol_new(token->span, type, scope, val_type);
+  scope_insert(parser->current_scope, symbol);
 }

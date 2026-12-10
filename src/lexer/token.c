@@ -5,10 +5,13 @@
 #include <string.h>
 #include "log.h"
 
+#define min(a, b) (a < b) ? a : b;
+
 char* span_sprint (struct span* span) {
-  char* buffer = malloc(sizeof(char) * (span->length + 1));
-  strncpy(buffer, span->ptr, span->length);
-  buffer[span->length] = '\0';
+  usize alloc = min(span->length, 32); // temporary because its trying to allocate a 200mb string
+  char* buffer = malloc(alloc + 1);
+  strncpy(buffer, span->ptr, alloc);
+  buffer[alloc] = '\0';
   return buffer;
 }
 

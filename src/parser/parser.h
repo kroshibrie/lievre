@@ -27,4 +27,6 @@ void parser_ensure_holding (struct parser* parser, usize size);
 struct token parser_next (struct parser* parser);
 struct token parser_expect (struct parser* parser, enum token_type token_type);
 struct token* parser_peek (struct parser* parser, usize amt);
-bool parser_is_next(struct parser* parser, usize amt, enum token_type token_type);
+bool parser_is_next (struct parser* parser, usize amt, enum token_type token_type);
+
+void parser_add_global_symbol (struct parser* parser, struct token* token, enum symbol_type type, enum symbol_scope scope, struct ast* val_type);

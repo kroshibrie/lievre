@@ -60,6 +60,10 @@ struct ast* rdp_parameter (struct rec_descent* parser) {
   struct ast* type = rdp_type(parser);
   struct token symbol = rd_expect(parser, TT_Symbol);
 
+  log_info("adding parameter symbol");
+  span_print("(this one)", &(symbol.span));
+  struct symbol param_symbol = symbol_new(symbol.span, ST_VARIABLE, SS_PARAMETER, type);
+  scope_insert(rd_cast(parser)->current_scope, param_symbol);
   return AST_NEW(AST_PARAMETER, type, symbol);
 }
 
@@ -81,13 +85,14 @@ struct ast* rdp_func_sign (struct rec_descent* parser) {
   struct ast* return_type = rdp_type(parser);
   struct token symbol = rd_expect(parser, TT_Symbol);
 
+  log_info("adding function symbol");
+  span_print("(this one)", &(symbol.span));
+  struct symbol func_symbol = symbol_new(symbol.span, ST_FUNCTION, SS_GLOBAL, return_type);
+  scope_insert(rd_cast(parser)->global_scope, func_symbol);
+
   rd_expect(parser, TT_LParen);
   struct ast* param_list = rdp_param_list(parser);
   rd_expect(parser, TT_RParen);
-
-  log_info("adding function symbol");
-  struct symbol func_symbol = symbol_new(&(symbol.span), ST_FUNCTION, SS_GLOBAL, return_type);
-  scope_insert(rd_cast(parser)->global_scope, func_symbol);
 
   return AST_NEW(AST_FUNC_SIGN, return_type, symbol, param_list);
 }
