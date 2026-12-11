@@ -52,6 +52,20 @@ enum token_type {
   TT_Lesser,
 
   TT_Comma,
+
+  // keywords
+  TT_KW_Struct,
+  TT_KW_Enum,
+  TT_KW_If,
+  TT_KW_Unless,
+  TT_KW_Elif,
+  TT_KW_Else,
+  TT_KW_While,
+  TT_KW_Until,
+  TT_KW_Do,
+  TT_KW_Return,
+  TT_KW_Break,
+  TT_KW_Continue
 };
 
 struct token_type_data {
@@ -96,6 +110,20 @@ static struct token_type_data TOKEN_TYPE_TO_NAME[] = {
   { TT_Lesser,  "TT_Lesser",  "<" },
 
   { TT_Comma, "TT_Comma", "," },
+
+  { TT_KW_Struct,   "TT_KW_Struct",   "'struct'"   },
+  { TT_KW_Enum,     "TT_KW_Enum",     "'enum'"     },
+  { TT_KW_If,       "TT_KW_If",       "'if'"       },
+  { TT_KW_Unless,   "TT_KW_Unless",   "'unless'"   },
+  { TT_KW_Elif,     "TT_KW_Elif",     "'elif'"     },
+  { TT_KW_Else,     "TT_KW_Else",     "'else'"     },
+  { TT_KW_While,    "TT_KW_While",    "'while'"    },
+  { TT_KW_Until,    "TT_KW_Until",    "'until'"    },
+  { TT_KW_Do,       "TT_KW_Do",       "'do'"       },
+  { TT_KW_Return,   "TT_KW_Return",   "'return'"   },
+  { TT_KW_Break,    "TT_KW_Break",    "'break'"    },
+  { TT_KW_Continue, "TT_KW_Continue", "'continue'" },
+
 };
 
 static inline struct token_type_data* get_token_type_data (enum token_type token_type) {

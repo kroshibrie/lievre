@@ -157,4 +157,3 @@ struct argparse_option options[] = {
   OPT_END(),
 };
 
-struct argparse argparse;

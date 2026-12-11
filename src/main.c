@@ -21,7 +21,6 @@
 #include "log.h"
 
 extern struct argparse_option options[];
-extern struct argparse argparse;
 
 extern const char* const usages[];
 extern char* short_desc;
@@ -57,7 +56,7 @@ extern bool CLI_TEST_PARSER;
 
 i32 main (i32 argc, const char** argv) {
   // log_set_level(4);
-
+  struct argparse argparse;
   argparse_init(&argparse, options, usages, 0);
   argparse_describe(&argparse, short_desc, long_desc);
 
@@ -123,13 +122,11 @@ i32 main (i32 argc, const char** argv) {
     // }
 
     {
-      string source = sdsnew("int main ( int a, int b, int a ) { }");
+      string source = sdsnew("void main ( u0 a, bool b, u1 c, char d, i8 e, byte f, u8 g ) { }");
       struct parser* rd_parser = (struct parser*)rec_descent_new(source);
-      struct span test_span = (struct span){source, 3};
-      struct symbol test_symbol = symbol_new(test_span, ST_BUILTIN, SS_GLOBAL, NULL);
-      scope_insert(rd_parser->global_scope, test_symbol);
       rd_parser->parse(rd_parser);
     }
+    return 0;
   }
 
   if (argc == 0) {

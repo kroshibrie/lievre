@@ -88,11 +88,27 @@ struct token lexer_lex_number (struct lexer* lexer) {
   return lexer_emit(lexer, TT_Float);
 }
 
+#define EMIT_KEYWORD(text, type) if (CHS_EQ(lexer_get_substr(lexer), text)) return lexer_emit(lexer, type)
+
 struct token lexer_lex_symbol (struct lexer* lexer) {
   while (!lexer_is_at_end(lexer) && (bool)isalnum((int)lexer_peek(lexer))) lexer_advance(lexer);
   if (CHS_EQ(lexer_get_substr(lexer), "true")) return lexer_emit(lexer, TT_True);
   if (CHS_EQ(lexer_get_substr(lexer), "false")) return lexer_emit(lexer, TT_False);
   if (CHS_EQ(lexer_get_substr(lexer), "NULL")) return lexer_emit(lexer, TT_Null);
+
+  EMIT_KEYWORD("struct", TT_KW_Struct);
+  EMIT_KEYWORD("enum", TT_KW_Enum);
+  EMIT_KEYWORD("if", TT_KW_If);
+  EMIT_KEYWORD("unless", TT_KW_Unless);
+  EMIT_KEYWORD("elif", TT_KW_Elif);
+  EMIT_KEYWORD("else", TT_KW_Else);
+  EMIT_KEYWORD("while", TT_KW_While);
+  EMIT_KEYWORD("until", TT_KW_Until);
+  EMIT_KEYWORD("do", TT_KW_Do);
+  EMIT_KEYWORD("return", TT_KW_Return);
+  EMIT_KEYWORD("break", TT_KW_Break);
+  EMIT_KEYWORD("continue", TT_KW_Continue);
+
   return lexer_emit(lexer, TT_Symbol);
 }
 
@@ -105,7 +121,7 @@ struct token lexer_lex_char (struct lexer* lexer) {
 
 string lexer_get_substr (struct lexer* lexer) {
   string tmp = sdsdup(lexer->src);
-  sdsrange(tmp, lexer->start, lexer->current);
+  sdsrange(tmp, lexer->start, lexer->current - 1);
   return tmp;
 }
 

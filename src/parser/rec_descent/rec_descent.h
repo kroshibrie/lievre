@@ -28,6 +28,12 @@ struct ast* rdp_func_sign (struct rec_descent* parser);
 
 struct ast* rdp_func_decl (struct rec_descent* parser);
 
+struct ast* rdp_struct_field (struct rec_descent* parser);
+
+struct ast* rdp_struct_decl (struct rec_descent* parser);
+
+struct ast* rdp_enum_decl (struct rec_descent* parser);
+
 struct ast* rdp_block (struct rec_descent* parser);
 
 struct ast* rdp_type (struct rec_descent* parser);

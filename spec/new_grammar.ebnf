@@ -38,7 +38,7 @@
 
 (liter) struct_decl = "struct" SYMBOL '{' struct_field { struct_field } '}' ';'
 
-(liter) enum_decl = "enum" SYMBOL '{' SYMBOL { SYMBOL} '}' ';'
+(liter) enum_decl = "enum" SYMBOL '{' SYMBOL { ',' SYMBOL} '}' ';'
 
 
 (alias) statement = decl_stmt
