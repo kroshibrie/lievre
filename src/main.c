@@ -10,6 +10,7 @@
 #include "alias.h"
 #include "argparse.h"
 #include "cli.h"
+#include "read.h"
 
 #include "parser/ast.h"
 #include "parser/rec_descent/rec_descent.h"
@@ -121,8 +122,15 @@ i32 main (i32 argc, const char** argv) {
     //   rd_parser->parse(rd_parser);
     // }
 
+    // {
+    //   string source = sdsnew("void main ( u0 a, bool b, u1 c, char d, i8 e, byte f, u8 g ) { }");
+    //   struct parser* rd_parser = (struct parser*)rec_descent_new(source);
+    //   rd_parser->parse(rd_parser);
+    // }
+
     {
-      string source = sdsnew("void main ( u0 a, bool b, u1 c, char d, i8 e, byte f, u8 g ) { }");
+      string source = read_file("liev/sample.liev");
+      printf("source: %s\n", source);
       struct parser* rd_parser = (struct parser*)rec_descent_new(source);
       rd_parser->parse(rd_parser);
     }

@@ -81,3 +81,13 @@ void parser_add_local_symbol (struct parser* parser, struct token* token, enum s
   struct symbol symbol = symbol_new(token->span, type, scope, val_type);
   scope_insert(parser->current_scope, symbol);
 }
+
+void parser_push_scope (struct parser* parser) {
+  log_info("pushed scope");
+  parser->current_scope = scope_from_parent(parser->current_scope);
+}
+
+void parser_pop_scope (struct parser* parser) {
+  log_info("popped scope");
+  parser->current_scope = parser->current_scope->parent;
+}

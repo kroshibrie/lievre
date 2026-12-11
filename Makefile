@@ -16,7 +16,7 @@ LIB_DIR = lib
 BUILD_DIR = build
 TARGET = compiler
 
-SRCS = src/main.c
+SRCS = src/main.c src/read.c
 SRCS += src/tests/lexer-tests.c
 SRCS += src/lexer/token.c src/lexer/lexer.c
 SRCS += src/parser/ast.c src/parser/scope.c src/parser/parser.c

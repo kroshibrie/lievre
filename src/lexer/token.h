@@ -43,13 +43,33 @@ enum token_type {
   TT_LBrace,
   TT_RBrace,
 
-  // the rest
-  TT_Semicolon,
+  // comparison
   TT_Equals,
-  TT_Ampersand,
+  TT_EqualsEquals,
+  TT_BangEquals,
 
   TT_Greater,
   TT_Lesser,
+  TT_GreaterEquals,
+  TT_LesserEquals,
+
+  // the rest
+  TT_Bang,
+
+  TT_Colon,
+
+  TT_Dot,
+  TT_Question,
+  TT_RightArrow,
+  TT_LeftArrow,
+  TT_Percent,
+  TT_Ampersand
+
+  TT_Semicolon,
+  TT_Ampersand,
+
+  TT_GreaterGreater,
+  TT_LesserLesser,
 
   TT_Comma,
 
@@ -102,12 +122,28 @@ static struct token_type_data TOKEN_TYPE_TO_NAME[] = {
   { TT_LBrace,   "TT_LBrace",   "{" },
   { TT_RBrace,   "TT_RBrace",   "}" },
 
-  { TT_Semicolon, "TT_Semicolon", ";" },
-  { TT_Equals,    "TT_Equals",    "=" },
-  { TT_Ampersand, "TT_Ampersand", "&" },
-
+  { TT_Equals,  "TT_Equals", "=" },
+  { TT_EqualsEquals, "TT_EqualsEquals", "==" },
+  { TT_BangEquals, "TT_BangEquals", "!=" },
   { TT_Greater, "TT_Greater", ">" },
   { TT_Lesser,  "TT_Lesser",  "<" },
+  { TT_GreaterEquals, "TT_GreaterEquals", ">=" },
+  { TT_LesserEquals, "TT_LesserEquals", "<=" },
+
+  { TT_Bang, "TT_Bang", "!" },
+  { TT_Colon, "TT_Colon", ":" },
+  { TT_Dot, "TT_Dot", "." },
+  { TT_Question, "TT_Question", "?"},
+  { TT_RightArrow, "TT_RightArrow", "->" },
+  { TT_LeftArrow, "TT_LeftArrow", "<-" },
+  { TT_Percent, "TT_Percent", "%" },
+  { TT_Ampersand, "TT_Ampersand", "&" },
+
+  { TT_Semicolon, "TT_Semicolon", ";" },
+  { TT_Ampersand, "TT_Ampersand", "&" },
+
+  { TT_GreaterGreater, "TT_GreaterGreater", ">>" },
+  { TT_LesserLesser, "TT_LesserLesser", "<<" },
 
   { TT_Comma, "TT_Comma", "," },
 

@@ -91,3 +91,6 @@ bool parser_is_next (struct parser* parser, usize amt, enum token_type token_typ
 
 void parser_add_global_symbol (struct parser* parser, struct token* token, enum symbol_type type, enum symbol_scope scope, struct ast* val_type);
 void parser_add_local_symbol (struct parser* parser, struct token* token, enum symbol_type type, enum symbol_scope scope, struct ast* val_type);
+
+void parser_push_scope (struct parser* parser);
+void parser_pop_scope (struct parser* parser);

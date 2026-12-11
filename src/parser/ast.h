@@ -193,6 +193,7 @@ struct ast {
 
 #define AST_NEW(tag, ...) \
   ast_new((struct ast){tag,{.tag=(struct tag){__VA_ARGS__}}})
+#define AST_NEW_EMPTY(tag) AST_NEW(tag, '\0')
 struct ast* ast_new (struct ast ast);
 void ast_print (struct ast* ptr);
 void ast_free (struct ast* ptr);

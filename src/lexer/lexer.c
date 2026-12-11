@@ -22,6 +22,7 @@ bool is_alphanum (char c) {
 bool is_whitespace (char c) {
   return c == ' '
     || c == '\t'
+    || c == '\r'
     || c == '\n';
 }
 
@@ -91,7 +92,7 @@ struct token lexer_lex_number (struct lexer* lexer) {
 #define EMIT_KEYWORD(text, type) if (CHS_EQ(lexer_get_substr(lexer), text)) return lexer_emit(lexer, type)
 
 struct token lexer_lex_symbol (struct lexer* lexer) {
-  while (!lexer_is_at_end(lexer) && (bool)isalnum((int)lexer_peek(lexer))) lexer_advance(lexer);
+  while (!lexer_is_at_end(lexer) && ((bool)isalnum((int)lexer_peek(lexer)) || lexer_peek(lexer) == '_')) lexer_advance(lexer);
   if (CHS_EQ(lexer_get_substr(lexer), "true")) return lexer_emit(lexer, TT_True);
   if (CHS_EQ(lexer_get_substr(lexer), "false")) return lexer_emit(lexer, TT_False);
   if (CHS_EQ(lexer_get_substr(lexer), "NULL")) return lexer_emit(lexer, TT_Null);
@@ -187,7 +188,7 @@ struct token lexer_next (struct lexer* lexer) {
   if (is_num(c)) return lexer_lex_number(lexer);
   if ((bool)isalpha((int)c)) return lexer_lex_symbol(lexer);
 
-  log_info("reached lexer end with character '%c'", c);
+  log_info("reached lexer end with character '%i' '%c'", (int)c, c);
   log_todo("turn this into an error (invalid token)");
 
   // placeholder while there's still token types
